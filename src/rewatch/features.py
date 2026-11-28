@@ -1,6 +1,7 @@
 from faster_whisper.audio import decode_audio
 import numpy as np
 from rewatch.transcribe import transcribe
+from rewatch.highlights import find_highlights
 
 SAMPLE_RATE = 16000
 
@@ -45,3 +46,4 @@ if __name__ == "__main__":
     windows = window_scores(score, 5)
     print(len(windows))
     print(np.round(windows, 2))
+    print(find_highlights(windows, 5))
