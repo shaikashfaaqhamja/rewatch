@@ -2,6 +2,7 @@ from faster_whisper.audio import decode_audio
 import numpy as np
 from rewatch.transcribe import transcribe
 from rewatch.highlights import find_highlights
+from rewatch.highlights import pick_top 
 
 SAMPLE_RATE = 16000
 
@@ -39,11 +40,12 @@ def window_scores(scores, size):
 
 
 if __name__ == "__main__":
-    loud = loudness_per_second("clip.mp4")
-    words = transcribe("clip.mp4")
+    loud = loudness_per_second("episode.mp4")
+    words = transcribe("episode.mp4")
     speed = words_per_second(words, len(loud))
     score = scale(loud) + scale(speed)
-    windows = window_scores(score, 5)
+    windows = window_scores(score, 30)
     print(len(windows))
     print(np.round(windows, 2))
-    print(find_highlights(windows, 5))
+    print(find_highlights(windows, 30, keep=0.02))
+    print(pick_top(windows, 30))
