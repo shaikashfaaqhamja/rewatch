@@ -4,6 +4,7 @@ from rewatch.transcribe import transcribe
 from rewatch.highlights import find_highlights
 from rewatch.highlights import pick_top 
 from rewatch.highlights import snap_to_sentences
+from rewatch.highlights import find_question_start
 
 SAMPLE_RATE = 16000
 
@@ -46,10 +47,16 @@ if __name__ == "__main__":
     speed = words_per_second(words, len(loud))
     score = scale(loud) + scale(speed)
     windows = window_scores(score, 30)
-    print(len(windows))
-    print(np.round(windows, 2))
-    print(find_highlights(windows, 30, keep=0.02))
-    print(pick_top(windows, 30))
+
+    print("windows:", len(windows))
+
     for start, end in pick_top(windows, 30):
         s, e = snap_to_sentences(start, end, words)
+        s = find_question_start(s, words)
         print(round(s, 1), round(e, 1))
+
+    questions = [w for w in words if w.text.endswith("?")]
+    print("words:", len(words))
+    print("question marks:", len(questions))
+    for q in questions[:10]:
+        print(round(q.end, 1), q.text)
