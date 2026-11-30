@@ -3,6 +3,7 @@ import numpy as np
 from rewatch.transcribe import transcribe
 from rewatch.highlights import find_highlights
 from rewatch.highlights import pick_top 
+from rewatch.highlights import snap_to_sentences
 
 SAMPLE_RATE = 16000
 
@@ -49,3 +50,6 @@ if __name__ == "__main__":
     print(np.round(windows, 2))
     print(find_highlights(windows, 30, keep=0.02))
     print(pick_top(windows, 30))
+    for start, end in pick_top(windows, 30):
+        s, e = snap_to_sentences(start, end, words)
+        print(round(s, 1), round(e, 1))

@@ -27,3 +27,13 @@ def pick_top(windows, size, k=10):
         if all(abs(start - p_start) >= size for p_start in picked):
             picked.append(start)
     return sorted([[s, s + size] for s in picked])
+
+def snap_to_sentences(start, end, words):
+    ends = (".", "?", "!")
+    sentence_starts = [words[0].start] + [words[i].start for i in range(1, len(words))
+    if words[i-1].text.endswith(ends)
+    ]
+    sentence_ends = [w.end for w in words if w.text.endswith(ends)]
+    new_start = max([s for s in sentence_starts if s <= start], default=start)
+    new_end = min([e for e in sentence_ends if e >= end], default=end)
+    return new_start, new_end
