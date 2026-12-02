@@ -6,6 +6,7 @@ from rewatch.highlights import pick_top
 from rewatch.highlights import snap_to_sentences
 from rewatch.highlights import find_question_start
 from rewatch.highlights import merge_intervals
+from rewatch.highlights import cap_length
 
 SAMPLE_RATE = 16000
 
@@ -58,6 +59,7 @@ if __name__ == "__main__":
         clips.append([s, e])
     
     clips = merge_intervals(clips)
+    clips = [list(cap_length(s, e, words)) for s, e in clips]
     for s,e in clips:
         print(round(s, 1), round(e, 1))
 

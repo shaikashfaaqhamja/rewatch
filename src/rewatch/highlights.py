@@ -54,17 +54,13 @@ def find_question_start(start, words, max_back=30):
             return words[j].start
     return start
 
-def find_question_start(start, words, max_back=30):
-    ends = (".", "?", "!")
-    for i in range(len(words) - 1, -1, -1):
-        w = words[i]
-        if w.end > start:
-            continue
-        if start - w.end > max_back:
-            break
-        if w.text.endswith("?"):
-            j = i
-            while j > 0 and not words[j - 1].text.endswith(ends):
-                j -= 1
-            return words[j].start
-    return start
+
+def cap_length(start, end, words, max_length=60):
+    if end - start <= max_length:
+        return start, end
+    limit = start + max_length
+    ends = [
+        w.end for w in words
+        if w.text.endswith((".", "?", "!")) and start < w.end <= limit 
+    ]
+    return start, max(ends, default=limit)
