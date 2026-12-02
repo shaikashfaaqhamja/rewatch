@@ -1,4 +1,4 @@
-import numpy as np
+
 import heapq
 
 def merge_intervals(intervals):
@@ -13,10 +13,10 @@ def merge_intervals(intervals):
     return merged
 
 
-def find_highlights(windows, size, keep=0.2):
-    cutoff = np.quantile(windows, 1 - keep)
-    hot = [[i, i + size] for i, s in enumerate(windows) if s >= cutoff]
-    return merge_intervals(hot)
+# def find_highlights(windows, size, keep=0.2):
+#     cutoff = np.quantile(windows, 1 - keep)
+#     hot = [[i, i + size] for i, s in enumerate(windows) if s >= cutoff]
+#     return merge_intervals(hot)
 
 def pick_top(windows, size, k=10):
     heap = [(-score, start) for start, score in enumerate(windows)]

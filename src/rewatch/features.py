@@ -1,12 +1,12 @@
 from faster_whisper.audio import decode_audio
 import numpy as np
 from rewatch.transcribe import transcribe
-from rewatch.highlights import find_highlights
 from rewatch.highlights import pick_top 
 from rewatch.highlights import snap_to_sentences
 from rewatch.highlights import find_question_start
 from rewatch.highlights import merge_intervals
 from rewatch.highlights import cap_length
+
 
 SAMPLE_RATE = 16000
 
@@ -42,29 +42,21 @@ def window_scores(scores, size):
         result.append(total)
     return result
 
-
-if __name__ == "__main__":
-    loud = loudness_per_second("episode.mp4")
-    words = transcribe("episode.mp4")
+def find_clips(path):
+    loud = loudness_per_second(path)
+    words = transcribe(path)
     speed = words_per_second(words, len(loud))
     score = scale(loud) + scale(speed)
     windows = window_scores(score, 30)
-
-    print("windows:", len(windows))
 
     clips = []
     for start, end in pick_top(windows, 30):
         s, e = snap_to_sentences(start, end, words)
         s = find_question_start(s, words)
         clips.append([s, e])
-    
+
     clips = merge_intervals(clips)
     clips = [list(cap_length(s, e, words)) for s, e in clips]
-    for s,e in clips:
-        print(round(s, 1), round(e, 1))
+    return clips, words
 
-    questions = [w for w in words if w.text.endswith("?")]
-    print("words:", len(words))
-    print("question marks:", len(questions))
-    for q in questions[:10]:
-        print(round(q.end, 1), q.text)
+
