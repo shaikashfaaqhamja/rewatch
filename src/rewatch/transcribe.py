@@ -13,9 +13,10 @@ class Word:
 
 
 def transcribe(path):
+    ctranslate2.set_random_seed(42)
     model = WhisperModel("tiny", device="cpu", compute_type="int8")
     segments, info = model.transcribe(path, word_timestamps=True)
-    ctranslate2.set_random_seed(42)
+    
 
     words = []
 
@@ -25,7 +26,3 @@ def transcribe(path):
     
     return words
 
-if __name__ == "__main__":
-    words = transcribe("clip.mp4")
-    for w in words:
-        print(w)

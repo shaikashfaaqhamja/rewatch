@@ -6,3 +6,6 @@ __pycache__/
 *.egg-info/
 *.srt
 dist/
+highlights.txt
+build/
+clips/
