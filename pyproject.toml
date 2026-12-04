@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
 authors = [{ name = "Ashfaaq Hamja Shaik" }]
-dependencies = ["typer", "faster-whisper", "av<19"]
+dependencies = ["typer", "faster-whisper", "av<19", "rich"]
 
 [project.urls]
 Homepage = "https://github.com/shaikashfaaqhamja/rewatch"

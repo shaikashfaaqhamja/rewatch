@@ -3,6 +3,7 @@ from faster_whisper import WhisperModel
 from dataclasses import dataclass
 
 import ctranslate2
+import logging
 
 
 @dataclass
@@ -13,6 +14,7 @@ class Word:
 
 
 def transcribe(path):
+    ctranslate2.set_log_level(logging.ERROR)
     ctranslate2.set_random_seed(42)
     model = WhisperModel("tiny", device="cpu", compute_type="int8")
     segments, info = model.transcribe(path, word_timestamps=True)
