@@ -8,6 +8,7 @@ def make_clips(path, clips, words, out_dir):
     Path(out_dir).mkdir(exist_ok=True)
     for i, (start, end) in enumerate(clips, start=1):
         #print(i, start, end)
+        yield i
         cut(path, start, end, f"{out_dir}/clip_{i}.mp4")
         clip_words = []
         for word in words:

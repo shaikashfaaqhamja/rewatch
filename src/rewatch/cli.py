@@ -35,14 +35,15 @@ def captions(input_path: str, output_path: str):
 def auto(input_path: str, out_dir: str = "clips"):
     """Find the good moments in a long video and turn them into captioned clips."""
     start = time.perf_counter()
-    with console.status("Listening to the video and finding moments..."):
+    with console.status("Listening to the video and finding moments...") as status:
         clips, words = find_clips(input_path)
     took = time.perf_counter() - start
     console.print(f"[green]\u2713[/green] Found {len(clips)} moments in {took:.1f}s")
 
     start = time.perf_counter()
-    with console.status("Cutting clips and adding captions..."):
-        make_clips(input_path, clips, words, out_dir)
+    with console.status("Cutting clips and adding captions...") as status:
+        for i in make_clips(input_path, clips, words, out_dir):
+            status.update(f"Making clip {i}/{len(clips)}...")
     took = time.perf_counter() - start
     console.print(f"[green]\u2713[/green] Made {len(clips)} clips in {took:.1f}s")
     
