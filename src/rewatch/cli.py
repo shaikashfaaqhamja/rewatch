@@ -23,6 +23,13 @@ def fmt_time(seconds):
     else:
         return f"{minutes}:{seconds:02}"
 
+
+def fmt_took(seconds):
+    if seconds <60:
+        return f"{seconds:.1f}s"
+    else:
+        return fmt_time(seconds)
+
 @app.callback()
 def main():
     """Turn long videos into short captioned clips, all on your own laptop."""
@@ -52,14 +59,14 @@ def auto(input_path: str, out_dir: str = "clips", max_clips: int = 10, max_lengt
         moment_word = "moment" if len(clips) == 1 else "moments"
         clip_word = "clip" if len(clips) == 1 else "clips"
     took = time.perf_counter() - start
-    console.print(f"[green]\u2713[/green] Found {len(clips)} {moment_word} in {took:.1f}s")
+    console.print(f"[green]\u2713[/green] Found {len(clips)} {moment_word} in {fmt_took(took)}")
 
     start = time.perf_counter()
     with console.status("Cutting clips and adding captions...") as status:
         for i in make_clips(input_path, clips, words, out_dir):
             status.update(f"Making clip {i}/{len(clips)}...")
     took = time.perf_counter() - start
-    console.print(f"[green]\u2713[/green] Made {len(clips)} {clip_word} in {took:.1f}s")
+    console.print(f"[green]\u2713[/green] Made {len(clips)} {clip_word} in {fmt_took(took)}")
 
     table = Table()
 
