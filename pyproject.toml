@@ -15,5 +15,8 @@ dependencies = ["typer", "faster-whisper", "av<19", "rich"]
 [project.urls]
 Homepage = "https://github.com/shaikashfaaqhamja/rewatch"
 
+[project.optional-dependencies]
+dev = ["pytest"]
+
 [project.scripts]
 rewatch = "rewatch.cli:app"

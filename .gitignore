@@ -9,3 +9,4 @@ dist/
 highlights.txt
 build/
 clips/
+.pytest_cache/
