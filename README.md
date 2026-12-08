@@ -1,5 +1,7 @@
 # rewatch
 
+![tests](https://github.com/shaikashfaaqhamja/rewatch/actions/workflows/tests.yml/badge.svg)
+
 You give rewatch a long video, it gives you short clips with captions. Everything runs on your own laptop. No API keys, no uploading your videos anywhere, no paying per clip.
 
 I'm building this from scratch to learn, so it's still early. This is v0.2.0.
