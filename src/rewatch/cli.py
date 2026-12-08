@@ -50,7 +50,7 @@ def captions(input_path: str, output_path: str):
     typer.echo(f"Saved captions to {output_path}")
 
 @app.command()
-def auto(input_path: str, out_dir: str = "clips", max_clips: int = 10, max_length: int = 60):
+def auto(input_path: str = typer.Argument(help="The long video to clip"), out_dir: str = typer.Option("clips", help="Folder to save the clips in"), max_clips: int = typer.Option(10, help="Most clips to make"), max_length: int = typer.Option(60, help="Longest a clip can be, in seconds")):
     """Find the good moments in a long video and turn them into captioned clips."""
     console.print(f"[bold]REWATCH[/bold] {input_path}")
     start = time.perf_counter()
