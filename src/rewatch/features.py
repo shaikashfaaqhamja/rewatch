@@ -42,7 +42,7 @@ def window_scores(scores, size):
         result.append(total)
     return result
 
-def find_clips(path):
+def find_clips(path, max_clips=10):
     loud = loudness_per_second(path)
     words = transcribe(path)
     speed = words_per_second(words, len(loud))
@@ -50,7 +50,7 @@ def find_clips(path):
     windows = window_scores(score, 30)
 
     clips = []
-    for start, end in pick_top(windows, 30):
+    for start, end in pick_top(windows, 30, k=max_clips):
         s, e = snap_to_sentences(start, end, words)
         s = find_question_start(s, words)
         clips.append([s, e])
