@@ -42,7 +42,7 @@ def window_scores(scores, size):
         result.append(total)
     return result
 
-def find_clips(path, max_clips=10):
+def find_clips(path, max_clips=10, max_length=60):
     loud = loudness_per_second(path)
     words = transcribe(path)
     speed = words_per_second(words, len(loud))
@@ -56,7 +56,7 @@ def find_clips(path, max_clips=10):
         clips.append([s, e])
 
     clips = merge_intervals(clips)
-    clips = [list(cap_length(s, e, words)) for s, e in clips]
+    clips = [list(cap_length(s, e, words, max_length=max_length)) for s, e in clips]
     return clips, words
 
 

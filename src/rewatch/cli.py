@@ -43,12 +43,12 @@ def captions(input_path: str, output_path: str):
     typer.echo(f"Saved captions to {output_path}")
 
 @app.command()
-def auto(input_path: str, out_dir: str = "clips", max_clips: int = 10):
+def auto(input_path: str, out_dir: str = "clips", max_clips: int = 10, max_length: int = 60):
     """Find the good moments in a long video and turn them into captioned clips."""
     console.print(f"[bold]REWATCH[/bold] {input_path}")
     start = time.perf_counter()
     with console.status("Listening to the video and finding moments...") as status:
-        clips, words = find_clips(input_path, max_clips)
+        clips, words = find_clips(input_path, max_clips, max_length)
         moment_word = "moment" if len(clips) == 1 else "moments"
         clip_word = "clip" if len(clips) == 1 else "clips"
     took = time.perf_counter() - start
