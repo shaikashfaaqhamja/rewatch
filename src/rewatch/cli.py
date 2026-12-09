@@ -7,6 +7,7 @@ from rewatch.auto import make_clips
 import time
 from rich.console import Console
 from rich.table import Table
+from rewatch.checks import check_ffmpeg
 
 from rewatch.cut import cut as cut_video
 app = typer.Typer()
@@ -37,12 +38,14 @@ def main():
 @app.command()
 def cut(input_path: str, start: float, end: float, output_path: str):
     """Cut a part of a video into a clip that plays everywhere."""
+    check_ffmpeg()
     cut_video(input_path, start, end, output_path)
     typer.echo(f"Saved clip to {output_path}")
 
 @app.command()
 def captions(input_path: str, output_path: str):
     """Listen to a clip and put captions on it."""
+    check_ffmpeg()
     words = transcribe(input_path)
     lines = group_words(words)
     write_srt(lines, "captions.srt")
@@ -52,6 +55,7 @@ def captions(input_path: str, output_path: str):
 @app.command()
 def auto(input_path: str = typer.Argument(help="The long video to clip"), out_dir: str = typer.Option("clips", help="Folder to save the clips in"), max_clips: int = typer.Option(10, help="Most clips to make"), max_length: int = typer.Option(60, help="Longest a clip can be, in seconds")):
     """Find the good moments in a long video and turn them into captioned clips."""
+    check_ffmpeg()
     console.print(f"[bold]REWATCH[/bold] {input_path}")
     start = time.perf_counter()
     with console.status("Listening to the video and finding moments...") as status:
