@@ -1,21 +1,23 @@
+import time
 import typer
+
+from rich.console import Console
+from rich.table import Table
+
 from rewatch.transcribe import transcribe
 from rewatch.captions import group_words, write_srt
 from rewatch.burn import burn
 from rewatch.features import find_clips
 from rewatch.auto import make_clips
-import time
-from rich.console import Console
-from rich.table import Table
 from rewatch.checks import check_ffmpeg
-
 from rewatch.cut import cut as cut_video
+
 app = typer.Typer()
 console = Console()
 
 
 
-def fmt_time(seconds):
+def fmt_time(seconds: float) -> str:
     seconds = int(seconds)
     hours, seconds = divmod(seconds, 3600)
     minutes, seconds = divmod(seconds, 60)
@@ -25,7 +27,7 @@ def fmt_time(seconds):
         return f"{minutes}:{seconds:02}"
 
 
-def fmt_took(seconds):
+def fmt_took(seconds: float) -> str:
     if seconds <60:
         return f"{seconds:.1f}s"
     else:

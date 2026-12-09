@@ -7,7 +7,7 @@ class Caption:
     start: float
     end: float
 
-def group_words(words, max_words = 5):
+def group_words(words: list[Word], max_words: int = 5) -> list[Caption]:
     captions = []
     current = []
     for word in words:
@@ -25,7 +25,7 @@ def group_words(words, max_words = 5):
         captions.append(Caption(text, start, end))
     return captions
 
-def srt_time(seconds):
+def srt_time(seconds: float) -> str:
     ms = round(seconds * 1000)
     hours = ms // 3600000
     minutes = (ms % 3600000) // 60000
@@ -33,7 +33,7 @@ def srt_time(seconds):
     millis = ms % 1000
     return f"{hours:02}:{minutes:02}:{secs:02},{millis:03}"
 
-def write_srt(captions, path):
+def write_srt(captions: list[Caption], path: str) -> None:
     with open(path, 'w', encoding='utf-8') as f:
         for i, c in enumerate(captions, start=1):
             f.write(f"{i}\n")

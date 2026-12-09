@@ -1,7 +1,7 @@
 import subprocess
 
 
-def burn(input_path, srt_path, output_path):
+def burn(input_path: str, srt_path: str, output_path: str) -> None:
     command = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-i", input_path,

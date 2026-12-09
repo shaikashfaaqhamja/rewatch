@@ -5,7 +5,7 @@ from rich.console import Console
 
 console = Console()
 
-def check_ffmpeg():
+def check_ffmpeg() -> None:
     if shutil.which("ffmpeg") is None:
         console.print(f"[red]\u2717[/red] FFmpeg not found. Install it first (Mac: brew install ffmpeg-full)")
         raise typer.Exit(code=1)

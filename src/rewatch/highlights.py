@@ -1,7 +1,7 @@
-
+from rewatch.transcribe import Word
 import heapq
 
-def merge_intervals(intervals):
+def merge_intervals(intervals: list[list[float]]) -> list[list[float]]:
     intervals = sorted(intervals)
     merged = [intervals[0][:]]
     for start, end in intervals[1:]:
@@ -18,7 +18,7 @@ def merge_intervals(intervals):
 #     hot = [[i, i + size] for i, s in enumerate(windows) if s >= cutoff]
 #     return merge_intervals(hot)
 
-def pick_top(windows, size, k=10):
+def pick_top(windows: list[float], size: int, k: int=10) -> list[list[int]]:
     heap = [(-score, start) for start, score in enumerate(windows)]
     heapq.heapify(heap)
     picked = []
@@ -28,7 +28,7 @@ def pick_top(windows, size, k=10):
             picked.append(start)
     return sorted([[s, s + size] for s in picked])
 
-def snap_to_sentences(start, end, words, max_shift=15):
+def snap_to_sentences(start: float, end: float, words: list[Word], max_shift: float=15) -> tuple[float, float]:
     ends = (".", "?", "!")
     sentence_starts = [words[0].start] + [
         words[i].start for i in range(1, len(words))
@@ -39,7 +39,7 @@ def snap_to_sentences(start, end, words, max_shift=15):
     new_end = min([e for e in sentence_ends if end <= e <= end + max_shift], default=end)
     return new_start, new_end
 
-def find_question_start(start, words, max_back=30):
+def find_question_start(start: float, words: list[Word], max_back: float=30) -> float:
     ends = (".", "?", "!")
     for i in range(len(words) - 1, -1, -1):
         w = words[i]
@@ -55,7 +55,8 @@ def find_question_start(start, words, max_back=30):
     return start
 
 
-def cap_length(start, end, words, max_length=60):
+
+def cap_length(start: float, end: float, words: list[Word], max_length: float=60) -> tuple[float, float]:
     if end - start <= max_length:
         return start, end
     limit = start + max_length

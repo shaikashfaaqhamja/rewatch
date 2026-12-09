@@ -3,8 +3,9 @@ from rewatch.transcribe import Word
 from rewatch.captions import group_words, write_srt
 from rewatch.burn import burn
 from pathlib import Path
+from collections.abc import Iterator
 
-def make_clips(path, clips, words, out_dir):
+def make_clips(path: str, clips: list[list[float]], words: list[Word], out_dir: str) -> Iterator[int]:
     Path(out_dir).mkdir(exist_ok=True)
     for i, (start, end) in enumerate(clips, start=1):
         #print(i, start, end)

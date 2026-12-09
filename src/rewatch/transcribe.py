@@ -13,7 +13,8 @@ class Word:
     end: float
 
 
-def transcribe(path):
+
+def transcribe(path: str) -> list[Word]:
     ctranslate2.set_log_level(logging.ERROR)
     ctranslate2.set_random_seed(42)
     model = WhisperModel("tiny", device="cpu", compute_type="int8")

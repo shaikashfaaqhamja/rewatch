@@ -1,6 +1,6 @@
 import subprocess
 import sys
-def cut(input_path, start, end, output_path):
+def cut(input_path: str, start: float, end: float, output_path: str) -> None:
     command = [
         "ffmpeg",
         "-hide_banner",
