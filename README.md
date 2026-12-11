@@ -6,6 +6,10 @@ You give rewatch a long video, it gives you short clips with captions. Everythin
 
 I'm building this from scratch to learn, and I keep changing things based on what I see when I actually use it. This is v0.3.0.
 
+![rewatch demo](docs/demo.gif)
+
+The clip above was picked and captioned by rewatch from NASA's Houston We Have a Podcast, episode 6 (astronaut Jack Fischer talking from the space station). NASA content, used with credit, not endorsed by NASA.
+
 ## What it can do right now
 
 It finds the good moments in a long video by itself. Every moment becomes its own clip, with captions already on it. You decide how many clips you want and how long each one can be.
