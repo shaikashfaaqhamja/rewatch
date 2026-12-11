@@ -6,7 +6,7 @@ You give rewatch a long video, it gives you short clips with captions. Everythin
 
 I'm building this from scratch to learn, and I keep changing things based on what I see when I actually use it. This is v0.3.0.
 
-![rewatch demo](docs/demo.gif)
+![rewatch demo](https://raw.githubusercontent.com/shaikashfaaqhamja/rewatch/main/docs/demo.gif)
 
 The clip above was picked and captioned by rewatch from NASA's Houston We Have a Podcast, episode 6 (astronaut Jack Fischer talking from the space station). NASA content, used with credit, not endorsed by NASA.
 
