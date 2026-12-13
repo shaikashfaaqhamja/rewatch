@@ -10,3 +10,4 @@ highlights.txt
 build/
 clips/
 .pytest_cache/
+data/*.json
