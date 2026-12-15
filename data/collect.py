@@ -1,5 +1,7 @@
 import json
 import subprocess
+from pathlib import Path
+import time
 
 def fetch_info(query):
     result = subprocess.run(["yt-dlp", "--skip-download", "-j", query], capture_output=True, text=True, check=True)
@@ -13,8 +15,44 @@ def keep_useful(info):
         "view_count": info.get("view_count"),
         "heatmap": info.get("heatmap"),
     }
+
+def save(small):
+    if small["heatmap"] is None:
+        print("No heatmap found for video:", small["title"])
+        mark_skipped(small["id"])
+        return
+    Path("data/heatmaps").mkdir(exist_ok=True)
+    path = f"data/heatmaps/{small['id']}.json"
+    with open(path, "w") as f:
+        json.dump(small, f , indent=2)
+    print("Saved heatmap for video:", small["title"], "at", path)
+
+def already_done(video_id):
+    if Path(f"data/heatmaps/{video_id}.json").exists():
+        print("Heatmap already exists for video:", video_id)
+        return True
+    skip_file = Path("data/no_heatmap.txt")
+    if skip_file.exists() and video_id in skip_file.read_text().split():
+        print("No heatmap last time, skipping:", video_id)
+        return True
+    return False
+
+def mark_skipped(video_id):
+    with open("data/no_heatmap.txt", "a") as f:
+        f.write(video_id + "\n")
+
+
+def collect(video_ids):
+    for video_id in video_ids:
+        if already_done(video_id):
+            continue
+        info = fetch_info("https://www.youtube.com/watch?v=" + video_id)
+        small = keep_useful(info)
+        save(small)
+        time.sleep(2)
     
+
+
+
 if __name__ == "__main__":
-    info = fetch_info("ytsearch1:Raj Shamani Diljit Dosanjh Figuring Out")
-    small = keep_useful(info)
-    print(small["title"], len(small["heatmap"]))
+    collect(["k7EJ_9gaWPA", "2cY6wsW8vdc"])

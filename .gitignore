@@ -11,3 +11,5 @@ build/
 clips/
 .pytest_cache/
 data/*.json
+data/heatmaps/
+data/no_heatmap.txt
