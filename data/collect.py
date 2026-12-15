@@ -51,8 +51,12 @@ def collect(video_ids):
         save(small)
         time.sleep(2)
     
+def channel_video_ids(channel_url, limit):
+    result = subprocess.run(["yt-dlp","--flat-playlist", "--print", "id", "--playlist-end", str(limit), channel_url], capture_output=True, text=True, check=True)
+    return result.stdout.strip().split()
 
 
 
 if __name__ == "__main__":
-    collect(["k7EJ_9gaWPA", "2cY6wsW8vdc"])
+    ids = channel_video_ids("https://www.youtube.com/@RajShamani/videos", 5)
+    collect(ids)
