@@ -46,7 +46,12 @@ def collect(video_ids):
     for video_id in video_ids:
         if already_done(video_id):
             continue
-        info = fetch_info("https://www.youtube.com/watch?v=" + video_id)
+        try:
+            info = fetch_info("https://www.youtube.com/watch?v=" + video_id)
+        except subprocess.CalledProcessError:
+            print("Couldnt fetch, skipping:", video_id)
+            continue
+
         small = keep_useful(info)
         save(small)
         time.sleep(2)
@@ -58,5 +63,12 @@ def channel_video_ids(channel_url, limit):
 
 
 if __name__ == "__main__":
-    ids = channel_video_ids("https://www.youtube.com/@RajShamani/videos", 5)
-    collect(ids)
+    channels = Path("data/channels.txt").read_text().split()
+    for channel in channels:
+        print("Channel:", channel)
+        try:
+            ids = channel_video_ids(channel, 20)
+        except subprocess.CalledProcessError:
+            print("Couldn't read channel, skipping:", channel)
+            continue
+        collect(ids)
