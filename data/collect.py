@@ -2,6 +2,7 @@ import json
 import subprocess
 from pathlib import Path
 import time
+from datetime import datetime, timedelta
 
 def fetch_info(query):
     result = subprocess.run(["yt-dlp", "--skip-download", "-j", query], capture_output=True, text=True, check=True)
@@ -14,13 +15,26 @@ def keep_useful(info):
         "duration": info.get("duration"),
         "view_count": info.get("view_count"),
         "heatmap": info.get("heatmap"),
+        "upload_date": info.get("upload_date"),
+        "channel": info.get("channel")
     }
+
+def is_old(upload_date):
+    date = datetime.strptime(upload_date, "%Y%m%d")
+    if date < datetime.now() - timedelta(days=14):
+        return True
+    return False
 
 def save(small):
     if small["heatmap"] is None:
-        print("No heatmap found for video:", small["title"])
-        mark_skipped(small["id"])
-        return
+        if is_old(small["upload_date"]):
+            print("Old video, skipping:", small["title"])
+            mark_skipped(small["id"])
+            return
+        else:
+            print("New video, but no heatmap found:", small["title"])
+            return
+        
     Path("data/heatmaps").mkdir(exist_ok=True)
     path = f"data/heatmaps/{small['id']}.json"
     with open(path, "w") as f:
